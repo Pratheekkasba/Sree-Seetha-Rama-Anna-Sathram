@@ -1,0 +1,212 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Annadanaam Design System - Spiritual, Earthy, Compassionate
+All colors MUST be HSL for perfect theming.
+*/
+
+@layer base {
+  :root {
+    /* Earthy Background Palette */
+    --background: 45 15% 96%;  /* Warm off-white */
+    --foreground: 25 25% 15%;  /* Deep warm brown */
+
+    /* Card & Surface Colors */
+    --card: 40 20% 98%;
+    --card-foreground: 25 25% 15%;
+
+    --popover: 40 20% 98%;
+    --popover-foreground: 25 25% 15%;
+
+    /* Primary - Warm Orange (compassion) */
+    --primary: 25 75% 45%;  /* Warm terracotta orange */
+    --primary-foreground: 45 15% 96%;
+    --primary-hover: 25 75% 35%;
+
+    /* Secondary - Muted Green (nature, growth) */
+    --secondary: 85 15% 75%;  /* Sage green */
+    --secondary-foreground: 25 25% 15%;
+
+    /* Muted - Warm Beige */
+    --muted: 40 20% 90%;
+    --muted-foreground: 25 15% 45%;
+
+    /* Accent - Deep Earth Brown */
+    --accent: 25 25% 25%;
+    --accent-foreground: 45 15% 96%;
+
+    /* Spiritual Gold (for highlights) */
+    --spiritual-gold: 45 85% 65%;
+    --spiritual-gold-foreground: 25 25% 15%;
+
+    /* Support Colors */
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 45 15% 96%;
+
+    --border: 40 15% 85%;
+    --input: 40 15% 92%;
+    --ring: 25 75% 45%;
+
+    /* Enhanced Radius for Softness */
+    --radius: 0.75rem;
+
+    /* Gradients for Spiritual Depth */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--spiritual-gold)));
+    --gradient-earth: linear-gradient(180deg, hsl(var(--background)), hsl(var(--muted)));
+    --gradient-hero: linear-gradient(135deg, hsl(25 25% 15% / 0.7), hsl(25 75% 45% / 0.6));
+
+    /* Shadows for Depth */
+    --shadow-soft: 0 4px 20px hsl(var(--primary) / 0.15);
+    --shadow-deep: 0 10px 40px hsl(var(--accent) / 0.2);
+    --shadow-glow: 0 0 30px hsl(var(--spiritual-gold) / 0.3);
+
+    /* Typography Scale */
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+
+    /* Animation Curves */
+    --ease-spiritual: cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: all 0.4s var(--ease-spiritual);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark Mode - Deeper Earth Tones */
+    --background: 25 25% 8%;  /* Deep brown-black */
+    --foreground: 45 15% 96%;
+
+    --card: 25 20% 12%;
+    --card-foreground: 45 15% 96%;
+
+    --popover: 25 20% 12%;
+    --popover-foreground: 45 15% 96%;
+
+    --primary: 25 75% 55%;  /* Brighter orange for contrast */
+    --primary-foreground: 25 25% 8%;
+    --primary-hover: 25 75% 45%;
+
+    --secondary: 85 15% 25%;  /* Darker sage */
+    --secondary-foreground: 45 15% 96%;
+
+    --muted: 25 15% 18%;
+    --muted-foreground: 40 10% 65%;
+
+    --accent: 45 85% 65%;  /* Golden accent */
+    --accent-foreground: 25 25% 8%;
+
+    --spiritual-gold: 45 85% 75%;
+    --spiritual-gold-foreground: 25 25% 8%;
+
+    --destructive: 0 70% 60%;
+    --destructive-foreground: 45 15% 96%;
+
+    --border: 25 15% 20%;
+    --input: 25 15% 15%;
+    --ring: 25 75% 55%;
+
+    /* Dark Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--spiritual-gold)));
+    --gradient-earth: linear-gradient(180deg, hsl(var(--background)), hsl(var(--muted)));
+    --gradient-hero: linear-gradient(135deg, hsl(25 25% 8% / 0.8), hsl(25 75% 45% / 0.7));
+
+    /* Dark Shadows */
+    --shadow-soft: 0 4px 20px hsl(0 0% 0% / 0.3);
+    --shadow-deep: 0 10px 40px hsl(0 0% 0% / 0.5);
+    --shadow-glow: 0 0 30px hsl(var(--spiritual-gold) / 0.4);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+    scroll-behavior: smooth;
+  }
+  
+  /* Leaflet map default styles */
+  @import url('https://unpkg.com/leaflet@1.9.4/dist/leaflet.css');
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  /* Spiritual Button Variants */
+  .btn-spiritual {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--spiritual-gold)));
+    @apply text-primary-foreground px-8 py-4 rounded-full font-medium tracking-wide;
+    box-shadow: var(--shadow-soft);
+    @apply transition-all duration-300 hover:scale-105 hover:-translate-y-1;
+  }
+  
+  .btn-spiritual:hover {
+    box-shadow: var(--shadow-deep);
+  }
+
+  .btn-earth {
+    @apply bg-accent text-accent-foreground border border-accent/20;
+    @apply px-8 py-4 rounded-full font-medium tracking-wide;
+    @apply hover:bg-accent/90 transition-all duration-300;
+  }
+  
+  .btn-earth:hover {
+    box-shadow: var(--shadow-soft);
+  }
+
+  /* Hero Text Styles */
+  .hero-title {
+    @apply text-5xl md:text-6xl font-bold;
+    font-family: 'Playfair Display', serif;
+    @apply bg-gradient-to-r from-foreground to-primary bg-clip-text text-transparent;
+    @apply leading-tight tracking-tight;
+  }
+
+  .hero-subtitle {
+    @apply text-lg md:text-xl text-muted-foreground;
+    font-family: 'Inter', sans-serif;
+    @apply leading-relaxed max-w-2xl;
+  }
+
+  /* Section Dividers */
+  .section-divider {
+    @apply w-full h-24 bg-gradient-to-r from-transparent via-border to-transparent;
+    clip-path: polygon(0 0, 100% 100%, 100% 100%, 0 100%);
+  }
+
+  /* Spiritual Cards */
+  .spiritual-card {
+    @apply bg-card/80 backdrop-blur-sm border border-border/50;
+    @apply rounded-2xl p-8 transition-all duration-500 hover:-translate-y-2;
+    box-shadow: var(--shadow-soft);
+  }
+  
+  .spiritual-card:hover {
+    box-shadow: var(--shadow-deep);
+  }
+
+  /* Smooth Scroll */
+  .smooth-scroll {
+    scroll-behavior: smooth;
+  }
+}
