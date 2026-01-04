@@ -21,7 +21,6 @@ const Navigation = () => {
   const navItems = [
     { name: "Home", path: "/" },
     { name: "Donate", path: "/donate" },
-    { name: "Impact", path: "/impact" },
     { name: "Volunteer", path: "/volunteer" },
     { name: "About", path: "/about" },
     { name: "Events", path: "/events" },
@@ -41,24 +40,24 @@ const Navigation = () => {
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-[auto,1fr,auto] items-center h-16 gap-3 whitespace-nowrap">
+        <div className="flex items-center h-16 gap-2 md:gap-3">
           {/* Logo (left) */}
-          <div className="min-w-0">
-            <Link to="/" className="flex items-center space-x-2" title="Sree Seetha Rama Anna Sathram">
-              <Heart className="h-8 w-8 text-primary" />
-              <span className="text-base sm:text-lg md:text-xl font-bold bg-gradient-to-r from-foreground to-spiritual-gold bg-clip-text text-transparent max-w-[36vw] md:max-w-[32vw] lg:max-w-[28vw] truncate">
+          <div className="min-w-0 flex-shrink-0">
+            <Link to="/" className="flex items-center space-x-1 md:space-x-2" title="Sree Seetha Rama Anna Sathram">
+              <Heart className="h-6 w-6 md:h-8 md:w-8 text-primary flex-shrink-0" />
+              <span className="text-xs sm:text-sm md:text-base lg:text-lg font-bold bg-gradient-to-r from-foreground to-spiritual-gold bg-clip-text text-transparent whitespace-nowrap">
                 Sree Seetha Rama Anna Sathram
               </span>
             </Link>
           </div>
 
           {/* Desktop Navigation (center) */}
-          <div className="hidden md:flex justify-center items-center gap-4 lg:gap-6 overflow-hidden">
+          <div className="hidden md:flex flex-1 justify-center items-center gap-2 lg:gap-3 xl:gap-4 min-w-0 overflow-hidden">
             {navItems.map((item) => (
               <Link
                 key={item.name}
                 to={item.path}
-                className={`text-foreground hover:text-primary transition-colors duration-200 font-medium text-sm md:text-base leading-none ${
+                className={`text-foreground hover:text-primary transition-colors duration-200 font-medium text-xs lg:text-sm xl:text-base leading-tight whitespace-nowrap flex-shrink-0 ${
                   location.pathname === item.path ? "text-primary" : ""
                 }`}
               >
@@ -68,7 +67,7 @@ const Navigation = () => {
           </div>
 
           {/* Actions (right) */}
-          <div className="hidden md:flex items-center justify-end gap-3 shrink-0">
+          <div className="hidden md:flex items-center justify-end gap-2 lg:gap-3 flex-shrink-0">
             <button
               aria-label="Toggle theme"
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
@@ -76,7 +75,7 @@ const Navigation = () => {
             >
               {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
             </button>
-            <Link to="/donate" className="btn-spiritual h-9 md:h-10 px-3 md:px-4 py-0 text-sm md:text-sm leading-none inline-flex items-center justify-center text-center">
+            <Link to="/donate" className="btn-spiritual h-9 md:h-10 px-2 md:px-3 lg:px-4 py-0 text-xs md:text-sm leading-none inline-flex items-center justify-center text-center whitespace-nowrap">
               Donate Now
             </Link>
           </div>

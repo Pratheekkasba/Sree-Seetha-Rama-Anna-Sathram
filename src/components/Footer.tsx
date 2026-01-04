@@ -29,7 +29,6 @@ const Footer = () => {
             <div className="space-y-2">
               <Link to="/" className="block hover:text-spiritual-gold transition-colors">Home</Link>
               <Link to="/about" className="block hover:text-spiritual-gold transition-colors">About Us</Link>
-              <Link to="/impact" className="block hover:text-spiritual-gold transition-colors">Our Impact</Link>
               <Link to="/volunteer" className="block hover:text-spiritual-gold transition-colors">Volunteer</Link>
               <Link to="/admin/login" className="block hover:text-spiritual-gold transition-colors">Admin</Link>
             </div>
